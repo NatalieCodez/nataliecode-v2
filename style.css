@@ -160,15 +160,20 @@ a {
   text-align: left;
 }
 
-/*Greeting*/
+/* Greeting */
 
 .hero-greeting {
   display: block;
-  font-size: clamp(13px, 1.25vw, 21px);
-  font-weight: 800;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--purple);
+
+  font-family: var(--logo-font);
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 400;
+
+  letter-spacing: 0;
+  text-transform: none;
+
+  color: var(--page-text);
+
   margin-bottom: 24px;
 }
 
@@ -1041,10 +1046,6 @@ body.dark-mode .about,
 # Contact Section
 --------------------------------------------------------------*/
 
-/*=====================================
-   CONTACT SECTION
-=====================================*/
-
 .contact {
   background-color: #481b43;
   color: #F4E4D6;
@@ -1088,6 +1089,10 @@ body.dark-mode .about,
 }
 
 .contact-email {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1264,10 +1269,10 @@ body.dark-mode .about,
   }
   /*Greeting*/
   .hero-greeting {
-    font-size: 13px;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-  }
+  font-size: 24px;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+}
   /*Name*/
   .intro h1 {
     font-size: clamp(34px, 8.5vw, 58px);
