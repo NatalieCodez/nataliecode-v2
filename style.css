@@ -1395,128 +1395,89 @@ body.dark-mode .about,
 }
 
 /*--------------------------------------------------------------
-# Light / Dark Mode Toggle
+# Minimal Theme Toggle
 --------------------------------------------------------------*/
 
 .theme-toggle {
   position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-around;
-  flex-shrink: 0;
-
-  width: 84px;
-  height: 36px;
+  width: 60px;
+  height: 28px;
   padding: 0;
-
-  background: transparent;
-  border: 2px solid var(--cream);
-  border-radius: 50px;
-
+  border: 2px solid #F4E4D6;
+  border-radius: 999px;
+  background: rgba(244, 228, 214, 0.14);
+  box-sizing: border-box;
+  overflow: hidden;
   cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-
-/* Pink Sliding Indicator */
+/* glossy / polished track */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.18),
+    rgba(255,255,255,0.04)
+  );
+  pointer-events: none;
+}
 
 .toggle-thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6fa3, #dc527b);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.18),
+    inset 0 1px 2px rgba(255,255,255,0.35);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
 
-  width: 34px;
-  height: 26px;
-
-  background: var(--pink);
-  border-radius: 50px;
-
-  transition: transform 0.3s ease;
+/* dark mode state */
+body.dark-mode .theme-toggle {
+  background: rgba(88, 42, 86, 0.35);
+  border-color: #F4E4D6;
 }
 
 body.dark-mode .toggle-thumb {
-  transform: translateX(40px);
-}
-
-
-/* Sun Icon */
-
-.sun-icon {
-  position: relative;
-  z-index: 1;
-
-  width: 22px;
-  height: 22px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sun-icon::before {
-  content: "";
-
-  width: 9px;
-  height: 9px;
-
-  background: var(--cream);
-  border-radius: 50%;
-
+  transform: translateX(32px);
+  background: linear-gradient(135deg, #b04bff, #4b1f5e);
   box-shadow:
-     0 -9px 0 -3px var(--cream),
-     0  9px 0 -3px var(--cream),
-    -9px  0 0 -3px var(--cream),
-     9px  0 0 -3px var(--cream),
-    -6px -6px 0 -3px var(--cream),
-     6px -6px 0 -3px var(--cream),
-    -6px  6px 0 -3px var(--cream),
-     6px  6px 0 -3px var(--cream);
+    0 2px 10px rgba(0, 0, 0, 0.28),
+    inset 0 1px 2px rgba(255,255,255,0.18);
 }
 
-
-/* Crescent Moon Icon */
-
-.moon-icon {
-  position: relative;
-  z-index: 1;
-
-  width: 22px;
-  height: 22px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.moon-icon::before {
-  content: "";
-
-  width: 16px;
-  height: 16px;
-
-  border-radius: 50%;
-  box-shadow: -4px 3px 0 0 var(--cream);
-
-  transform: translate(2px, -2px);
-}
-
-
-/* Keyboard Accessibility */
-
+/* keyboard accessibility */
 .theme-toggle:focus-visible {
-  outline: 3px solid var(--pink);
+  outline: 3px solid #dc527b;
   outline-offset: 4px;
 }
 
+/* remove old icons */
+.sun-icon,
+.moon-icon {
+  display: none;
+}
 
-/* Reduced Motion */
-
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) {
-
+  .theme-toggle,
   .toggle-thumb {
     transition: none;
   }
-
 }
 
 /*--------------------------------------------------------------
