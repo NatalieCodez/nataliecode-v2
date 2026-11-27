@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 650" fill="none">
+<defs>
+  <radialGradient id="lamp-halo">
+    <stop offset="0" stop-color="#ffe6a6" stop-opacity=".65"/>
+    <stop offset=".45" stop-color="#ffd28b" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#ffd28b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="lamp-ray" x1="0" y1="0" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#ffe6a6" stop-opacity=".48"/>
+    <stop offset="1" stop-color="#ffd28b" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<style>
+  .lamp-light { opacity: 0; }
+  .lamp-lit .lamp-light { opacity: 1; }
+  .lamp-lit.lamp-flicker .lamp-light { animation: workspaceLampOn 1.25s linear both; }
+  @keyframes workspaceLampOn {
+    0%, 18%, 39% { opacity: 0; }
+    10% { opacity: .9; }
+    28% { opacity: .65; }
+    50%, 100% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lamp-lit.lamp-flicker .lamp-light { animation: none; opacity: 1; }
+  }
+</style>
+<!-- Pendant lamp: original shade and cord; actual bulb and beam animate together -->
+<g id="workspace-lamp">
+  <path d="M355 0V120" stroke="#fbefdf" stroke-width="6"/>
+  <path d="M337 137v-8a18 18 0 0 1 36 0v8" fill="#dc527b"/>
+  <circle cx="355" cy="218" r="33" fill="#bfa58c"/>
+  <g class="lamp-light">
+    <path d="M270 218H440L505 328H205Z" fill="url(#lamp-ray)"/>
+    <circle cx="355" cy="218" r="105" fill="url(#lamp-halo)"/>
+    <circle cx="355" cy="218" r="33" fill="#ffe6a6"/>
+  </g>
+  <path d="M270 218a85 85 0 0 1 170 0Z" fill="#ef86a0"/>
+</g>
+<!-- Shelf -->
+<rect x="555" y="260" width="250" height="15" rx="7" fill="#fbefdf"/>
+<!-- Plant: stems all originate inside pot -->
+<g stroke="#91aa50" stroke-width="4" stroke-linecap="round"><path d="M617 224Q612 184 585 169M617 224Q630 171 655 148M617 224Q601 195 570 202M617 224Q642 195 676 191"/></g>
+<g fill="#a2ba59"><path d="M585 169Q554 175 551 151Q578 141 585 169Z"/><path d="M655 148Q632 155 636 128Q649 110 675 119Q670 141 655 148Z"/><path d="M570 202Q538 213 542 190Q558 176 579 190Z"/><path d="M676 191Q647 202 644 181Q662 164 690 184Z"/><path d="M611 195Q585 190 591 168Q614 169 611 195Z"/></g><path d="M594 211H641L637 247Q634 260 618 260H612Q599 260 597 247Z" fill="#fbefdf"/>
+<!-- Upright books: separated spines, pink book upright -->
+<rect x="698" y="176" width="22" height="84" rx="4" fill="#80517d"/>
+<rect x="722" y="158" width="25" height="102" rx="4" fill="#c6b2df"/>
+<g>
+  <rect x="753" y="181" width="25" height="79" rx="4" fill="#ef86a0"/>
+  <path d="M758 192h15M758 249h15" stroke="#fbefdf" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M704 188h10M728 170h13M728 249h13" stroke="#fbefdf" stroke-width="4" stroke-linecap="round"/>
+<!-- Monitor stand -->
+<path d="M310 510h90l12 65H298Z" fill="#c6b2df"/><rect x="282" y="568" width="146" height="13" rx="6" fill="#fbefdf"/>
+<!-- Monitor -->
+<rect x="150" y="312" width="410" height="220" rx="14" fill="#2d122b"/><rect x="164" y="326" width="382" height="192" rx="7" fill="#51254b"/><path d="M164 333q0-7 7-7h140v192H171q-7 0-7-7Z" fill="#fbefdf"/><path d="M311 326h228q7 0 7 7v14H311Z" fill="#c6b2df"/><path d="M150 511h410v10q0 11-14 11H164q-14 0-14-11Z" fill="#e9d9e7"/>
+<!-- UI preview -->
+<g stroke="#dc527b" stroke-width="6" stroke-linecap="round"><path d="M184 366h104M184 381h82"/></g><rect x="182" y="395" width="108" height="44" rx="7" fill="#f3a0b3"/><rect x="182" y="450" width="108" height="44" rx="7" fill="#c6b2df"/><g stroke="#fbefdf" stroke-width="5" stroke-linecap="round"><path d="M194 409h26M194 422h18M194 464h48M194 478h30"/></g>
+<!-- Code lines -->
+<g stroke-width="6" stroke-linecap="round"><path d="M333 371h27M349 397h22M333 426h31M349 453h28M349 480h21" stroke="#ef86a0"/><path d="M369 371h48M380 397h38M373 426h47M385 453h28M379 480h39" stroke="#a9d9b4"/><path d="M425 371h27M427 397h65M429 426h65M422 453h50M426 480h29" stroke="#b18abf"/><path d="M349 411h55M349 465h45" stroke="#c6b2df"/></g>
+<!-- Coffee mug -->
+<path d="M91 533H77a17 17 0 0 0 0 34h14" stroke="#ef86a0" stroke-width="7"/><rect x="85" y="525" width="62" height="56" rx="7" fill="#dc527b"/><path d="M116 566c-30-20-10-35 0-20 10-15 30 0 0 20Z" fill="#fbefdf"/><g stroke="#ef86a0" stroke-width="4" stroke-linecap="round"><path d="M104 515q10-9 0-18t0-17M121 512q10-9 0-18t0-17"/></g>
+<!-- Mouse and stacked hardcover books -->
+<path d="M485 581a32 20 0 0 1 64 0Z" fill="#fbefdf"/>
+<g>
+  <!-- Lower book: rounded spine, distinct covers and inset page block -->
+  <path d="M626 548H745V581H626Q615 581 615 570V559Q615 548 626 548Z" fill="#dc527b"/>
+  <path d="M636 554H742V575H636Q629 575 629 568V561Q629 554 636 554Z" fill="#fbefdf"/>
+  <path d="M637 560H738M637 565H738M637 570H738" stroke="#d9bfb8" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M626 548H745M626 581H745" stroke="#ef86a0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M625 555V574" stroke="#b83c65" stroke-width="2" stroke-linecap="round"/>
+  <!-- Upper book -->
+  <path d="M641 517H740V547H641Q630 547 630 536V528Q630 517 641 517Z" fill="#a48ac4"/>
+  <path d="M650 523H737V541H650Q644 541 644 535V529Q644 523 650 523Z" fill="#fbefdf"/>
+  <path d="M651 528H733M651 533H733M651 537H733" stroke="#d9bfb8" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M641 517H740M641 547H740" stroke="#c6b2df" stroke-width="3" stroke-linecap="round"/>
+  <path d="M640 523V541" stroke="#80517d" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- Floating desk -->
+<rect x="25" y="581" width="770" height="17" rx="8" fill="#2d122b"/>
+</svg>
